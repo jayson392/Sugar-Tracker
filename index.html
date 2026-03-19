@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+   
+    <title>Blood Test</title>
+     <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#8d448d">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+    <style>
+        button{
+            margin-top: 10px;
+            background-color: red;
+            color: white;
+
+        }
+
+    </style>
+    </head>
+<body>
+
+    <input type= "text" id="patientName" placeholder="Patient name:">
+    <input type = "text" id="doctorName" placeholder="Doctor name:">
+    <input type = "text" id="sugarLevel" placeholder="sugar level:">
+    <button onclick="sugarLevel()">Confirm</button>
+    <p id = "result"></p>
+
+<script>
+
+    function sugarLevel(){
+        const patientName = document.getElementById("patientName").value
+        const doctorName = document.getElementById("doctorName").value
+        const sugarLevel = document.getElementById("sugarLevel").value
+        let sugar;
+        if(sugarLevel >= 5 ){
+        sugar = "You are Diabetic!";
+        }else{
+        sugar = "Normal!";            
+        }
+        document.getElementById("result").innerText = "patient:" + patientName + "\nDoctor:" + doctorName + "\nSugar Level:" + sugarLevel + "\nStatus: " + sugar;
+    } 
+    </script>
+    <script>
+        if('ServiceWorker' in navigator){
+            navigator.serviceWorker.register('service-worker.json')
+            .then(function(){
+            console.log("Service Worker Registered");
+            });
+        
+
+}
+</script>
+</body>
+</html>
